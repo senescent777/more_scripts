@@ -8,6 +8,7 @@ CONF_BASE=minimize
 CONF_PT2=minimize-devuan-live
 CONF_LIB=minimize/common_lib.sh
 distro=$(cat /etc/devuan_version)
+CONF_DIR2=${CONF_DIR2}
 
 function dqb() {
 	[ ${debug} -eq 1 ] && echo ${1}
@@ -106,7 +107,7 @@ csleep 1
 
 dqb "NEXT:common_lib"
 csleep 1
-#TODO:/o/b -> Const
+#VAIH:/o/b -> Const
 #VAIH:o/b/*.s ?
 
 if [ -x ./${CONF_LIB} ] ; then
@@ -114,9 +115,9 @@ if [ -x ./${CONF_LIB} ] ; then
 	enforce_access $(whoami) ${d0}/${CONF_BASE}
 else
 	echo "SMTHING WR0NG W/ ${CONF_LIB}"
-	sudo mv ./${CONF_BASE}/opt/bin/*.s /opt/bin
+	sudo mv ./${CONF_BASE}${CONF_DIR2}/*.s ${CONF_DIR2}
 	#entä zxcv-jutut?
-	sudo chmod 0511 /opt/bin/*.s
+	sudo chmod 0511 ${CONF_DIR2}/*.s
 
 	#josko nyt jo?
 	for d in $(find ${d0} -type f -name "*.sh") ; do chmod 0555 ${d} ; done
