@@ -43,7 +43,7 @@ fi
 
 if [ ! -z "${branch}" ] ; then
 	branch=$(echo ${branch} | tr -dc a-zA-Z0-9/.)
-	branch="--branch ${branch} --signle-branch "
+	branch="--branch ${branch} --single-branch "
 fi
 
 dqb "branch=${branch}"
