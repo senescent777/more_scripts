@@ -65,7 +65,7 @@ csleep 2
 #HUOM.konfiguraatio olisi hyvä jättää hukkaamatta, toisaalta wanhat tauhkat hyvä saada pois sotkemasta
 #(conf kanssa olisi hyvä keksiä jotain josqs, jos ei muuten niin conf.example)
 
-if  [ -s ./${CONF_BASE}/${distro}/conf ] ; then
+if [ -s ./${CONF_BASE}/${distro}/conf ] ; then
 	sudo cp ./${CONF_BASE}/${distro}/conf ./$(whoami).conf
 else
 	if [ -s ./${CONF_BASE}.OLD/${distro}/conf ] ; then
@@ -77,8 +77,6 @@ fi
 
 ls -las ./*.conf
 csleep 5
-
-#DONE?:jos tämä merd toiseen repoon jatkossa?
 
 dqb "BFROE tig"
 csleep 2
@@ -102,19 +100,21 @@ mv ./${CONF_PT2}/* .
 dqb "FN0C.1"
 csleep 1
 
-[ -s ./$(whoami).conf ] && sudo cp  ./$(whoami).conf ./${CONF_BASE}/${distro}/conf 
+[ -s ./$(whoami).conf ] && sudo cp ./$(whoami).conf ./${CONF_BASE}/${distro}/conf 
 dqb "FN0C.2"
 csleep 1
 
 dqb "NEXT:common_lib"
 csleep 1
+#TODO:/o/b -> Const
+#TODO:o/b/*.s ?
 
 if [ -x ./${CONF_LIB} ] ; then
 	. ./${CONF_LIB}
 	enforce_access $(whoami) ${d0}/${CONF_BASE}
 else
 	echo "SMTHING WR0NG W/ ${CONF_LIB}"
-	sudo mv  ./${CONF_BASE}/opt/bin/*.bash /opt/bin #entä zxcv-jutut?
+	sudo mv ./${CONF_BASE}/opt/bin/*.bash /opt/bin #entä zxcv-jutut?
 	sudo chmod 0511 /opt/bin/*.bash
 
 	#josko nyt jo?
