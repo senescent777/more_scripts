@@ -86,9 +86,9 @@ ${tig} clone ${branch} https://${CONF_BASEURL}/${CONF_PT2}.git
 [ $? -gt 0 ] && exit
 
 dqb "TGI KO"
-csleep 20
+csleep 10
 
-if [ -d  ./${CONF_BASE}.OLD ] ; then
+if [ -d ./${CONF_BASE}.OLD ] ; then
 	for f in $(find ./${CONF_BASE}.OLD -type f -not -name conf) ; do
 		sudo rm ${f}
 	done
