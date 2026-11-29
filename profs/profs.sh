@@ -66,7 +66,7 @@ function findprof() {
 }
 
 function copy_to() {
-
+	#TODO:hissiinkin testaus uusiksi ASAP löytynene typon takia
 	dqb "copy_to ${1} ; ${2} ; ${3}"
 	csleep 1
 	
@@ -81,7 +81,7 @@ function copy_to() {
 	local tget
 	findprof ${2} ${1}
 	tget=${result}
-	[ -z "tget" ] && dqb "TGET SHOULD NOT BE EMPTY!!!"
+	[ -z "${tget}" ] && dqb "TGET SHOULD NOT BE EMPTY!!!"
 
 	dqb "IN 2 SECONDS:mv , src= ${3}/\*.js tgt= ${tget}"
 	csleep 2
