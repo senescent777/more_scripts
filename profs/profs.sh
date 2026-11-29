@@ -29,9 +29,7 @@ function oldprof() {
 
 function createnew() {
 	dqb "createnwet ${1} , ${2}"
-
 	[ -z "${1}" ] && exit 99
-	#[ -z "${2}" ] && exit 98 #oliko tämä jo poistettu?
 
 	dqb "pars ok"
 	csleep 1
