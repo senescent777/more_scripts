@@ -105,6 +105,7 @@ function access() {
 	[ -z "${2}" ] && exit 98
 	dqb "shdgfsdhgfsdhgf"
 
+	#HUOM.pitäöisiköhän grepata /e/paswd ennenq sco?
 	if [ -d ${2}/.mozilla ] ; then 
 		${sco} -R ${1}:${1} ${2}/.mozilla
 		${scm} -R 0700 ${2}/.mozilla 	
@@ -123,7 +124,7 @@ function imp_prof() {
 	dqb "imp_prof ${1} ${2} ${3}"
 	csleep 1
 
-	#riittäisikö tämmöiset t rk?
+	#riittäisikö tämmöiset t rk? toivottavasti
 	[ -z "${1}" ] && exit 99
 	[ -z "${2}" ] && exit 98
 	[ -z "${3}" ] && exit 97
