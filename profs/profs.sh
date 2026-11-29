@@ -162,13 +162,13 @@ function exp_prof() {
 
 	cd ${tget}
 
-	#240626:rnd-kikkailu edelleen peellinen?
-	${odio} touch ./rnd
-	${sco} ${n}:${n} ./rnd
-	${scm} 0644 ./rnd
-	dd if=/dev/random bs=6 count=1 > ./rnd
-
-	${srat} -cvf ${1} ./rnd
+#	#240626:rnd-kikkailu edelleen peellinen?
+#	${odio} touch ./rnd
+#	${sco} ${n}:${n} ./rnd
+#	${scm} 0644 ./rnd
+#	dd if=/dev/random bs=6 count=1 > ./rnd
+#
+#	${srat} -cvf ${1} ./rnd
 	for f in $(find . -name "*.js" ) ; do ${srat} -rf ${1} ${f} ; done
 
 	cd ${oldd}
