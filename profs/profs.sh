@@ -35,6 +35,7 @@ function createnew() {
 	csleep 1
 
 	local tmp=$(grep ${1} /etc/passwd | wc -l)
+	#TODO:fox glob. mjaksi jatkossa?
 	local fox=$(${odio} which firefox)
 
 	if [ ${tmp} -gt 0 ] ; then 
@@ -61,7 +62,7 @@ function createnew() {
 
 function findprof() {
 	dqb "FINDPROF ( ${1} , ${2} ("
-
+#TODO:tähän kohtaan muutoksia, uudemmalla ffoxilla prof pitäisi etsiä toisin
 	result=$(find ${1} -type d  | grep -v '+' | grep ${2}  | head -n 1 )
 }
 
@@ -83,7 +84,7 @@ function copy_to() {
 	tget=${result}
 	[ -z "${tget}" ] && dqb "TGET SHOULD NOT BE EMPTY!!!"
 
-	dqb "IN 2 SECONDS:mv , src= ${3}/\*.js tgt= ${tget}"
+	dqb "IN 2 SECONDS:mv , src= ${3}/ \*.js tgt= ${tget}"
 	csleep 2
 
 	local f
@@ -132,6 +133,7 @@ function imp_prof() {
 
 	dqb "pars_ok"
 	csleep 1
+	#TODO:$2 kanssa se greppaus-tarkistus jo tässä?
 	${scm} 0700 /home/${2}
 
 	oldprof /home/${2}
