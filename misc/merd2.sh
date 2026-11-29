@@ -107,15 +107,16 @@ csleep 1
 dqb "NEXT:common_lib"
 csleep 1
 #TODO:/o/b -> Const
-#TODO:o/b/*.s ?
+#VAIH:o/b/*.s ?
 
 if [ -x ./${CONF_LIB} ] ; then
 	. ./${CONF_LIB}
 	enforce_access $(whoami) ${d0}/${CONF_BASE}
 else
 	echo "SMTHING WR0NG W/ ${CONF_LIB}"
-	sudo mv ./${CONF_BASE}/opt/bin/*.bash /opt/bin #entä zxcv-jutut?
-	sudo chmod 0511 /opt/bin/*.bash
+	sudo mv ./${CONF_BASE}/opt/bin/*.s /opt/bin
+	#entä zxcv-jutut?
+	sudo chmod 0511 /opt/bin/*.s
 
 	#josko nyt jo?
 	for d in $(find ${d0} -type f -name "*.sh") ; do chmod 0555 ${d} ; done
