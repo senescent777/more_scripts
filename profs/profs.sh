@@ -1,11 +1,5 @@
-#TODO?:ffox 147 liittyvät? vieläkö tarttee säätää?
+#ffox 147 liittyvät? vieläkö tarttee säätää?
 #ffox 147? https://www.phoronix.com/news/Firefox-147-XDG-Base-Directory liittyy?
-
-#if [ -d ~/.cache/mozilla/firefox/ ] ; then
-#	dqb "DONE:TARKISTA PRKL TAAS KERRAN NE FFOX PROF IMPORT/EXPORT-JUTUT"
-#	dqb "should exit 99"
-#	csleep 9
-#fi
 
 function oldprof() {
 	dqb "olfprof ${1} ${2}"
